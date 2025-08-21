@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Login Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-box">
+    <h2>Login</h2>
+    <form onsubmit="return login()">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+      <p id="msg"></p>
+    </form>
+  </div>
+  <script>
+    function login() {
+      let user = document.getElementById("username").value;
+      let pass = document.getElementById("password").value;
+      let msg = document.getElementById("msg");
+
+      if(user === "admin" && pass === "1234") {
+        msg.style.color = "green";
+        msg.innerText = "Congratulations! ✅";
+      } else {
+        msg.style.color = "red";
+        msg.innerText = "Invalid Username or Password ❌";
+      }
+      return false; // prevent page reload
+    }
+  </script>
+</body>
+</html>
